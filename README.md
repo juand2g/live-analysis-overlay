@@ -2,8 +2,9 @@
 
 > **El Testigo** — sistema que observa, analiza y **narra** tu performance en tiempo real: captura la señal MIDI de la FLX10 + el audio del máster, detecta beat/BPM/energía y trucos, y los dibuja como overlay audiovisual (estética DIEGOD) sobre tu video.
 
+**Repo:** https://github.com/juand2g/live-analysis-overlay (privado)
 Parte del ecosistema **Diegod Sound Engine**.
-Estado: **MVP** (esqueleto funcional, listo para evolucionar).
+Estado: **MVP funcional** — en pruebas de hardware (portátil Windows).
 
 ---
 
@@ -33,6 +34,14 @@ Rekordbox máster ──audio (WASAPI)┘       · beat/BPM/energía (numpy)    
 ---
 
 ## Puesta en marcha
+
+### 0) Descargar / clonar
+
+```powershell
+git clone https://github.com/juand2g/live-analysis-overlay.git   # privado: pedirá login de GitHub
+cd live-analysis-overlay
+# para actualizar después:  git pull
+```
 
 ### 1) Servidor (captura + análisis)
 
@@ -91,6 +100,20 @@ Tiene:
 
 ---
 
+## Identidad visual (estética DIEGOD)
+
+El overlay ya trae la identidad de la marca:
+- **Paleta:** púrpura `#7c5cff` + cian `#22d3ee`, fondo transparente.
+- **Tipografía:** Orbitron + monoespaciada técnica (todo mayúsculas, tracking amplio).
+- **Indicadores de estado** como **chips HUD** con esquinas anguladas y **LEDs cuadrados** (verde encendido / rojo apagado; REC parpadea en "modo digital").
+- **Glitch RGB-split** ocasional en la marca (destellos cian/púrpura desplazados).
+- Motivo **φ 1.618** (el áureo de DIEGOD) junto a la marca.
+- Visual 3D reactivo al beat/energía (Three.js: anillo de puntos + núcleo).
+
+Cada capa se muestra/oculta desde el panel de control (`/#control`).
+
+---
+
 ## Capturar el audio del máster (clave para el beat)
 
 La FLX10 + Rekordbox sacan el audio por la salida. Para que TESTIGO "oiga" tu mezcla:
@@ -135,6 +158,23 @@ Ejemplo de `trick`:
 ```json
 {"type":"trick","t":123.4,"name":"FILTER_SWEEP","deck":1,"label":"FILTER SWEEP"}
 ```
+
+---
+
+## Solución de problemas (testing)
+
+| Síntoma | Causa probable | Solución |
+|:--|:--|:--|
+| `[midi] no se encontró puerto` | FLX10 no conectada o con otro nombre | `python capture.py --list` y fija el nombre con `--midi "..."` |
+| `[audio] error` | Dispositivo de entrada mal elegido | `python capture.py --list`, busca tu salida/loopback o VB-Cable, y usa `--device N` |
+| Overlay dice OFFLINE | El servidor no corre o el puerto WS no coincide | Arranca `capture.py` primero; revisa `WS_PORT=8765` en `config.py` |
+| El filtro no dispara `FILTER SWEEP` | Variante de mapeo del Color FX | En `mapping.json`, cambia `6:23..26` por `0:23 / 1:23 / 2:23 / 3:23` |
+| Beat/BPM errático | Audio débil o ruidoso | Sube la ganancia del cable virtual; ajusta `rms_scale` en `analyzer.py` |
+| `run.bat` no encuentra `python` | Python no está en PATH | Usa el launcher `py`, o reinstala Python marcando "Add to PATH" |
+| `npm` no reconocido | Node no instalado | Instala Node.js LTS (18+) |
+| Overlay en blanco en OBS | URL incorrecta o aún cargando | Verifica `http://127.0.0.1:5173` y recarga la fuente |
+
+> **Consejo:** prueba siempre primero con `python capture.py --demo` (sin hardware) para aislar si el problema es de captura o del overlay.
 
 ---
 
