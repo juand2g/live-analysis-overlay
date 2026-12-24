@@ -1,0 +1,50 @@
+{
+  "_comentario": "Mapeo REAL del DDJ-FLX10 (USB MIDI), extraído de la lista oficial de mensajes MIDI de AlphaTheta (DDJ-FLX10_MIDI_Message_List_E1). 'canal' es el canal MIDI 0-based de mido (0=ch1... 6=ch7, 7=ch8, 9=ch10, 11=ch12, 13=ch14).",
+
+  "cc": {
+    "0:19": "channel_fader1",
+    "1:19": "channel_fader2",
+    "2:19": "channel_fader3",
+    "3:19": "channel_fader4",
+
+    "0:7": "eq_hi1",
+    "1:7": "eq_hi2",
+    "2:7": "eq_hi3",
+    "3:7": "eq_hi4",
+    "0:11": "eq_mid1",
+    "1:11": "eq_mid2",
+    "2:11": "eq_mid3",
+    "3:11": "eq_mid4",
+    "0:15": "eq_low1",
+    "1:15": "eq_low2",
+    "2:15": "eq_low3",
+    "3:15": "eq_low4",
+
+    "6:23": "filter1",
+    "6:24": "filter2",
+    "6:25": "filter3",
+    "6:26": "filter4",
+
+    "0:0": "tempo1",
+    "1:0": "tempo2",
+    "2:0": "tempo3",
+    "3:0": "tempo4",
+    "0:4": "trim1",
+    "1:4": "trim2",
+    "2:4": "trim3",
+    "3:4": "trim4"
+  },
+
+  "note": {
+    "0:11": "play1",
+    "1:11": "play2",
+    "2:11": "play3",
+    "3:11": "play4",
+    "0:12": "cue1",
+    "1:12": "cue2",
+    "2:12": "cue3",
+    "3:12": "cue4"
+  },
+
+  "pad_channels": { "7": 1, "9": 2, "11": 3, "13": 4 }
+}
