@@ -4,7 +4,11 @@
 
     <div class="hud">
       <div class="hud__tl" v-show="show.bpm || show.energy || show.brand">
-        <div class="brand" v-show="show.brand">TESTIGO <span>// live-analysis</span></div>
+        <div class="brand" v-show="show.brand">
+          <span class="glitch" data-text="TESTIGO">TESTIGO</span>
+          <span class="brand__sub">// live-analysis</span>
+          <span class="phi">φ 1.618</span>
+        </div>
         <div class="bpm" v-show="show.bpm">
           <span class="bpm__num">{{ bpm || '—' }}</span>
           <span class="bpm__label">BPM</span>
@@ -23,10 +27,11 @@
       </div>
 
       <div class="hud__status" v-show="show.status">
-        <span class="stat" :class="{ on: connected }"><i class="dot"></i>WS</span>
-        <span class="stat" :class="{ on: status.midi }"><i class="dot"></i>MIDI</span>
-        <span class="stat" :class="{ on: status.audio }"><i class="dot"></i>AUDIO</span>
-        <span class="stat rec" :class="{ on: status.recording }"><i class="dot"></i>REC</span>
+        <span class="sys">SYS</span>
+        <span class="stat" :class="{ on: connected }"><i class="led"></i>WS</span>
+        <span class="stat" :class="{ on: status.midi }"><i class="led"></i>MIDI</span>
+        <span class="stat" :class="{ on: status.audio }"><i class="led"></i>AUDIO</span>
+        <span class="stat rec" :class="{ on: status.recording }"><i class="led"></i>REC</span>
       </div>
 
       <div class="hud__tricks" v-show="show.tricks">
