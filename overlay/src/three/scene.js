@@ -17,8 +17,8 @@ export function createTestigoScene(canvas) {
   const positions = new Float32Array(COUNT * 3)
   const colors = new Float32Array(COUNT * 3)
 
-  const purple = new THREE.Color('#7c5cff')
-  const cyan = new THREE.Color('#22d3ee')
+  const acid = new THREE.Color('#c8ff00')
+  const signal = new THREE.Color('#00e5ff')
 
   for (let i = 0; i < COUNT; i++) {
     const r = 2.4 + Math.random() * 3.6
@@ -26,7 +26,7 @@ export function createTestigoScene(canvas) {
     positions[i * 3] = Math.cos(a) * r
     positions[i * 3 + 1] = Math.sin(a) * r
     positions[i * 3 + 2] = (Math.random() - 0.5) * 2.6
-    const c = Math.random() > 0.5 ? purple : cyan
+    const c = Math.random() > 0.5 ? acid : signal
     colors[i * 3] = c.r
     colors[i * 3 + 1] = c.g
     colors[i * 3 + 2] = c.b
@@ -46,7 +46,7 @@ export function createTestigoScene(canvas) {
   const core = new THREE.Mesh(
     new THREE.SphereGeometry(0.6, 32, 32),
     new THREE.MeshBasicMaterial({
-      color: 0x7c5cff,
+      color: 0xc8ff00,
       transparent: true,
       opacity: 0.85,
       blending: THREE.AdditiveBlending,

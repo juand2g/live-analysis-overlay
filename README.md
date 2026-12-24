@@ -100,15 +100,15 @@ Tiene:
 
 ---
 
-## Identidad visual (estética DIEGOD)
+## Identidad visual (colores del EPK)
 
-El overlay ya trae la identidad de la marca:
-- **Paleta:** púrpura `#7c5cff` + cian `#22d3ee`, fondo transparente.
-- **Tipografía:** Orbitron + monoespaciada técnica (todo mayúsculas, tracking amplio).
-- **Indicadores de estado** como **chips HUD** con esquinas anguladas y **LEDs cuadrados** (verde encendido / rojo apagado; REC parpadea en "modo digital").
-- **Glitch RGB-split** ocasional en la marca (destellos cian/púrpura desplazados).
+El overlay usa los colores exactos del EPK de DIEGOD (`epk/tailwind.config.ts`):
+- **Paleta:** acid `#c8ff00` + signal `#00e5ff` + blood `#ff2d2d`, sobre negro `#050505` / `#0c0c0e` / `#1c1c20`. Fondo transparente.
+- **Tipografía:** Archivo Black (display) + JetBrains Mono (técnico), como el EPK.
+- **Indicadores de estado** como **chips HUD** con esquinas anguladas y **LEDs cuadrados** (signal encendido / blood REC / apagado tenue).
+- **Glitch RGB-split** ocasional en la marca (destellos acid/signal).
 - Motivo **φ 1.618** (el áureo de DIEGOD) junto a la marca.
-- Visual 3D reactivo al beat/energía (Three.js: anillo de puntos + núcleo).
+- Visual 3D reactivo al beat/energía (Three.js: anillo de puntos + núcleo, en acid/signal).
 
 Cada capa se muestra/oculta desde el panel de control (`/#control`).
 
