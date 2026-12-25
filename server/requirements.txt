@@ -3,3 +3,4 @@ python-rtmidi>=1.5.8
 sounddevice>=0.4.6
 numpy>=1.24.0
 websockets>=11.0
+hidapi>=0.14.0
