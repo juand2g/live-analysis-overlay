@@ -17,3 +17,13 @@ export const SHOW_LABELS = {
   brand: 'Marca TESTIGO',
   status: 'Indicadores de estado',
 }
+
+export const SHOW_HINTS = {
+  bpm: 'Número de BPM en grande',
+  energy: 'Barra de energía',
+  track: 'Tarjeta de pista (título · artista)',
+  tricks: 'Badges de trucos detectados',
+  visual: 'Visual 3D de fondo',
+  brand: 'Marca TESTIGO',
+  status: 'Indicadores WS/MIDI/Audio/REC',
+}

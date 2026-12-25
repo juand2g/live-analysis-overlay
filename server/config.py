@@ -19,10 +19,17 @@ MIDI_PORT_HINT = "flx"
 # En Windows, para capturar el máster de Rekordbox:
 #   - opción A: un cable virtual (VB-Cable) como dispositivo de entrada, o
 #   - opción B: el loopback de tu salida (aparece como "[Loopback] ..." en la lista).
-AUDIO_DEVICE = None
-AUDIO_SAMPLERATE = 44100
+AUDIO_DEVICE = 2   # CABLE Output (VB-Audio Virtual Cable) — MME (verifícalo con --list)
+AUDIO_SAMPLERATE = 48000
 AUDIO_BLOCKSIZE = 1024
 AUDIO_CHANNELS = 2
+
+# OBS (obs-websocket 5.x) — control de grabación desde el panel.
+# En OBS: Herramientas → Configuración del servidor WebSocket.
+OBS_ENABLED = True
+OBS_HOST = "127.0.0.1"
+OBS_PORT = 4455
+OBS_PASSWORD = ""   # contraseña del servidor WebSocket de OBS (vacío = sin autenticación)
 
 ROOT = Path(__file__).resolve().parent.parent
 LOGS_DIR = ROOT / "logs"

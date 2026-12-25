@@ -1,15 +1,15 @@
 <template>
-  <ControlPanel v-if="isControl" />
-  <Overlay v-else />
+  <Overlay v-if="!isControl" />
+  <Dashboard v-else />
 </template>
 
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 import Overlay from './components/Overlay.vue'
-import ControlPanel from './components/ControlPanel.vue'
+import Dashboard from './components/Dashboard.vue'
 
-// Ruta por hash:  /          -> overlay (para OBS, limpio)
-//                 /#control  -> panel de control (para ti, en el navegador)
+// /          -> overlay limpio (para OBS)
+// /#control  -> studio unificado (para ti)
 const isControl = ref(typeof window !== 'undefined' && window.location.hash === '#control')
 
 function onHash() {

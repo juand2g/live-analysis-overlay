@@ -5,7 +5,7 @@ import * as THREE from 'three'
  * y reacciona a la energía del audio. Fondo transparente (para OBS).
  */
 export function createTestigoScene(canvas) {
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true })
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: true })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
 
   const scene = new THREE.Scene()
@@ -17,8 +17,8 @@ export function createTestigoScene(canvas) {
   const positions = new Float32Array(COUNT * 3)
   const colors = new Float32Array(COUNT * 3)
 
-  const acid = new THREE.Color('#c8ff00')
-  const signal = new THREE.Color('#00e5ff')
+  const lime = new THREE.Color('#c8ff00')
+  const cyan = new THREE.Color('#00e5ff')
 
   for (let i = 0; i < COUNT; i++) {
     const r = 2.4 + Math.random() * 3.6
@@ -26,7 +26,7 @@ export function createTestigoScene(canvas) {
     positions[i * 3] = Math.cos(a) * r
     positions[i * 3 + 1] = Math.sin(a) * r
     positions[i * 3 + 2] = (Math.random() - 0.5) * 2.6
-    const c = Math.random() > 0.5 ? acid : signal
+    const c = Math.random() > 0.5 ? lime : cyan
     colors[i * 3] = c.r
     colors[i * 3 + 1] = c.g
     colors[i * 3 + 2] = c.b

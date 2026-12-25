@@ -21,8 +21,6 @@
           <div class="big">{{ bpm || '—' }} <small>BPM</small></div>
           <div class="meter"><div class="meter__bar" :style="{ width: (energy * 100) + '%' }"></div></div>
         </div>
-
-        <div class="demo" v-if="status.demo">MODO DEMO — sin hardware</div>
       </div>
 
       <div class="panel">
@@ -58,7 +56,7 @@ import { DEFAULT_SHOW, SHOW_LABELS } from '../config.js'
 
 const { connected, onMessage, send } = useTestigoSocket()
 const show = reactive({ ...DEFAULT_SHOW })
-const status = reactive({ midi: false, audio: false, recording: false, demo: false })
+const status = reactive({ midi: false, audio: false, recording: false })
 const bpm = ref(0)
 const energy = ref(0)
 const log = ref([])
@@ -76,7 +74,6 @@ onMessage((msg) => {
     status.midi = !!msg.midi
     status.audio = !!msg.audio
     status.recording = !!msg.recording
-    status.demo = !!msg.demo
   } else if (msg.type === 'config') {
     Object.assign(show, msg.show || {})
   } else if (msg.type === 'trick') {

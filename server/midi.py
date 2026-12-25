@@ -43,10 +43,38 @@ def midi_to_event(msg: mido.Message, t: float, mapping: dict) -> dict:
         ev["kind"] = msg.type
         ev["note"] = msg.note
         ev["velocity"] = msg.velocity
-        # Los pads (hot cues) viven en canales dedicados; mapeamos a "hotcue<deck>".
+        # Los pads viven en canales dedicados; el modo se resuelve en capture.py.
         deck = pad_channels.get(str(msg.channel))
-        if deck is not None and msg.type == "note_on":
-            label = f"hotcue{deck}"
+        pad_modes = mapping.get("pad_modes") or {}
+        mode = pad_modes.get(f"{msg.channel}:{msg.note}") if (msg.type == "note_on" and msg.velocity > 0) else None
+        colorfx_map = mapping.get("colorfx") or {}
+        colorfx = colorfx_map.get(f"{msg.channel}:{msg.note}") if (msg.type == "note_on" and msg.velocity > 0) else None
+        beatfx_map = mapping.get("beatfx") or {}
+        beatfx = beatfx_map.get(f"{msg.channel}:{msg.note}") if (msg.type == "note_on" and msg.velocity > 0) else None
+        pad_fx_map = mapping.get("pad_fx") or {}
+        pad_fx = pad_fx_map.get(str(msg.note)) if (deck is not None and msg.type == "note_on" and msg.velocity > 0) else None
+        beatjump_map = mapping.get("beatjump") or {}
+        beatjump = beatjump_map.get(str(msg.note)) if (deck is not None and msg.type == "note_on" and msg.velocity > 0) else None
+        loop_map = mapping.get("loop") or {}
+        loop = loop_map.get(str(msg.note)) if (msg.channel in (0, 1, 2, 3) and msg.type == "note_on" and msg.velocity > 0) else None
+        if colorfx is not None:
+            ev["colorfx_name"] = colorfx
+            label = f"colorfx_{colorfx}"
+        elif beatfx is not None:
+            ev["beatfx_name"] = beatfx
+            label = f"beatfx_{beatfx}"
+        elif loop is not None:
+            ev["loop_name"] = loop
+            label = f"loop_{loop}"
+        elif mode is not None:
+            ev["pad_mode"] = mode
+            label = f"padmode_{mode}"
+        elif deck is not None and msg.type == "note_on":
+            label = f"pad{deck}"
+            if pad_fx is not None:
+                ev["pad_fx"] = pad_fx
+            if beatjump is not None:
+                ev["beatjump"] = beatjump
         else:
             label = (mapping.get("note") or {}).get(f"{msg.channel}:{msg.note}")
     elif msg.type == "pitchwheel":

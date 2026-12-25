@@ -22,8 +22,9 @@
 
     "6:23": "filter1",
     "6:24": "filter2",
-    "6:25": "filter3",
-    "6:26": "filter4",
+    "6:31": "filter3",
+    "6:8": "filter4",
+    "4:2": "beatfx_knob",
 
     "0:0": "tempo1",
     "1:0": "tempo2",
@@ -46,5 +47,74 @@
     "3:12": "cue4"
   },
 
-  "pad_channels": { "7": 1, "9": 2, "11": 3, "13": 4 }
+  "pad_channels": { "7": 1, "9": 2, "11": 3, "13": 4 },
+
+  "pad_modes": {
+    "_comentario": "Botones de modo de pad (canales 0-3 = decks 1-4, por nota).",
+    "0:27": "hotcue", "0:30": "padfx", "0:32": "beatjump", "0:34": "sampler",
+    "1:27": "hotcue", "1:30": "padfx", "1:32": "beatjump", "1:34": "sampler",
+    "2:27": "hotcue", "2:30": "padfx", "2:32": "beatjump", "2:34": "sampler",
+    "3:27": "hotcue", "3:30": "padfx", "3:32": "beatjump", "3:34": "sampler"
+  },
+
+  "colorfx": {
+    "_comentario": "Botones de Sound Color FX (canal 6 = MIDI ch7, por nota).",
+    "6:5": "Filter",
+    "6:0": "Space",
+    "6:1": "Dub Echo",
+    "6:4": "Noise",
+    "6:3": "Pitch",
+    "6:2": "Crush"
+  },
+
+  "pad_fx": {
+    "_comentario": "Efectos de Pad FX1 por nota (configuración del usuario en Rekordbox; notas 16-23 = pads 1-8).",
+    "16": "Filter",
+    "17": "Reverb",
+    "18": "Flanger",
+    "19": "V.Brake",
+    "20": "Trans 1/4",
+    "21": "Trans 1/2",
+    "22": "Trans 1",
+    "23": "Echo"
+  },
+
+  "beatjump": {
+    "_comentario": "Beat Jump por nota (pads, canal 7/9/11/13). Pares: izquierda = atrás, derecha = adelante.",
+    "32": "-16",
+    "33": "+16",
+    "34": "-32",
+    "35": "+32",
+    "36": "-64",
+    "37": "+64",
+    "38": "-128",
+    "39": "+128"
+  },
+
+  "loop": {
+    "_comentario": "Controles de loop por nota (canales 0-3 = decks 1-4).",
+    "16": "Loop In",
+    "17": "Loop Out",
+    "18": "Loop Half",
+    "19": "Loop Double",
+    "20": "Exit Loop"
+  },
+
+  "beatfx": {
+    "_comentario": "Beat FX por nota (canal 4 = MIDI ch5). Nota 70 = On/Off (ignorada).",
+    "4:32": "Low Cut Echo",
+    "4:33": "Echo",
+    "4:34": "Multi Tap Delay",
+    "4:35": "Spiral",
+    "4:36": "Reverb",
+    "4:37": "Trans",
+    "4:38": "Enigma Jet",
+    "4:39": "Flanger",
+    "4:40": "Phaser",
+    "4:41": "Stretch",
+    "4:42": "Slip Roll",
+    "4:43": "Roll",
+    "4:44": "Mobius Saw",
+    "4:45": "Mobius Triangle"
+  }
 }

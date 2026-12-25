@@ -26,7 +26,7 @@ Rekordbox máster ──audio (WASAPI)┘       · beat/BPM/energía (numpy)    
 
 ## Requisitos (portátil Windows)
 
-- **Python 3.10+** y `pip`.
+- **Python 3.12 de 64 bits** (obligatorio: `python-rtmidi` solo publica wheel `win_amd64` para 3.12) y `pip`.
 - **Node.js 18+** (para el overlay).
 - **OBS Studio** (ya lo usas).
 - (Recomendado) un **cable virtual** para rutear el audio de Rekordbox, p. ej. **VB-Cable** (gratis).
@@ -89,10 +89,13 @@ npm run dev                 # http://127.0.0.1:5173
 
 Abre en tu navegador (**NO** en OBS): **`http://127.0.0.1:5173/#control`**
 
-Tiene:
+Tiene (página unificada "studio"):
+- **Vista previa del overlay** en vivo (selector 9:16 / 16:9).
 - **Indicadores de conexión:** WebSocket, MIDI (FLX10), audio y timeline grabando.
 - **BPM + energía** en vivo (y aviso "MODO DEMO" cuando corre `--demo`).
-- **Toggles por capa:** mostrar/ocultar BPM, energía, tarjeta de track, badges de trucos, visual 3D, marca e indicadores. Los cambios se aplican **al instante** en el overlay vía WebSocket (el servidor guarda el estado y lo reenvía a todos los clientes).
+- **Toggles por capa:** mostrar/ocultar BPM, energía, tarjeta de track, badges de trucos, visual 3D, marca e indicadores. Los cambios se aplican **al instante** en el overlay vía WebSocket.
+- **Grabación del overlay:** botón para grabar el overlay (visual + etiquetas) como `.webm`.
+- **Línea de tiempo:** gráfica con energía (área), BPM (línea) y trucos (marcas), con el historial completo de la sesión (replay al conectar + `logs/*.jsonl`).
 - **Log de eventos recientes** (trucos y tracks).
 - Botón **"Restaurar todo"**.
 
