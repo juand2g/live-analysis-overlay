@@ -9,6 +9,10 @@
       <div class="pill" :class="{ on: obs.connected }"><i class="led"></i>OBS</div>
     </header>
 
+    <transition name="toast">
+      <div v-if="notify" class="toast">{{ notify }}</div>
+    </transition>
+
     <div class="studio__body">
       <!-- preview -->
       <section class="preview">
@@ -157,6 +161,14 @@ let recLoop = 0
 let recStartedAt = 0
 let recTimer = 0
 
+const notify = ref(null)
+let notifyTimer = 0
+function showNotify(text) {
+  notify.value = text
+  clearTimeout(notifyTimer)
+  notifyTimer = setTimeout(() => { notify.value = null }, 3500)
+}
+
 const activeTricks = ref([])
 let trickId = 0
 const sessionStart = ref(null)
@@ -270,8 +282,10 @@ onMessage((msg) => {
     return
   }
   if (msg.type === 'obs_status') {
+    const wasRec = obs.recording
     obs.connected = !!msg.connected
     obs.recording = !!msg.recording
+    if (wasRec && !obs.recording) showNotify('Grabación OBS detenida — revisa la carpeta de OBS')
     return
   }
   pushEvent(msg)
@@ -422,6 +436,7 @@ function startRecording() {
     document.body.appendChild(a)
     a.click()
     a.remove()
+    showNotify('Video guardado ✓')
     setTimeout(() => URL.revokeObjectURL(url), 4000)
   }
   mediaRecorder.start(250)

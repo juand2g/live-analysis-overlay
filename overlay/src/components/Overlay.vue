@@ -23,7 +23,7 @@
 
       <div class="hud__tricks" v-show="show.tricks">
         <transition-group name="trick">
-          <div v-for="t in tricks" :key="t.id" class="trick" :style="{ left: (t.pos.x * 100) + '%', top: (t.pos.y * 100) + '%' }">{{ t.label }}</div>
+          <div v-for="t in tricks" :key="t.id" class="trick">{{ t.label }}</div>
         </transition-group>
       </div>
     </div>
@@ -49,35 +49,8 @@ let trickId = 0
 
 const { connected, onMessage } = useTestigoSocket()
 
-function badgePos(label) {
-  const l = (label || '').toUpperCase()
-  const deckMatch = l.match(/(?:FADER|EQ|TEMPO|TRIM)\s*([1-4])/)
-  const deck = deckMatch ? parseInt(deckMatch[1]) : 0
-  if (l.startsWith('CROSSFADER')) return { x: 0.5, y: 0.92 }
-  if (l.startsWith('FADER CUT')) return { x: 0.5, y: 0.86 }
-  if (l.startsWith('FADER')) {
-    const xs = { 1: 0.16, 2: 0.42, 3: 0.58, 4: 0.84 }
-    return { x: xs[deck] || 0.5, y: 0.8 }
-  }
-  if (l.startsWith('EQ KILL')) return { x: 0.2, y: 0.24 }
-  if (l.startsWith('EQ')) {
-    const xs = { 1: 0.2, 2: 0.8, 3: 0.2, 4: 0.8 }
-    const ys = { 1: 0.24, 2: 0.24, 3: 0.16, 4: 0.16 }
-    return { x: xs[deck] || 0.2, y: ys[deck] || 0.24 }
-  }
-  if (l.startsWith('COLOR FX') || l.startsWith('FILTER SWEEP')) return { x: 0.5, y: 0.12 }
-  if (l.startsWith('BEAT FX')) return { x: 0.5, y: 0.06 }
-  if (l.startsWith('TEMPO')) return { x: 0.14, y: 0.78 }
-  if (l.startsWith('TRIM')) return { x: 0.2, y: 0.32 }
-  if (l.startsWith('HOT CUE') || l.startsWith('PAD FX') || l.startsWith('BEAT JUMP') || l.startsWith('SAMPLE')) return { x: 0.28, y: 0.55 }
-  if (l.startsWith('LOOP')) return { x: 0.26, y: 0.4 }
-  if (l.startsWith('BACKSPIN') || l.startsWith('SCRATCH')) return { x: 0.5, y: 0.5 }
-  if (l.startsWith('PLAY') || l.startsWith('CUE')) return { x: 0.3, y: 0.62 }
-  return { x: 0.5, y: 0.5 }
-}
-
 function addTrick(label) {
-  const t = { id: ++trickId, label, pos: badgePos(label) }
+  const t = { id: ++trickId, label }
   tricks.value.push(t)
   setTimeout(() => {
     tricks.value = tricks.value.filter((x) => x.id !== t.id)
