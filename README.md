@@ -2,7 +2,7 @@
 
 > **El Testigo** — sistema que observa, analiza y **narra** tu performance en tiempo real: captura la señal MIDI de la FLX10 + el audio del máster, detecta beat/BPM/energía y trucos, y los dibuja como overlay audiovisual (estética DIEGOD) sobre tu video.
 
-**Repo:** https://github.com/juand2g/live-analysis-overlay (privado)
+**Repo:** https://github.com/juand2g/live-analysis-overlay
 Parte del ecosistema **Diegod Sound Engine**.
 Estado: **MVP funcional** — en pruebas de hardware (portátil Windows).
 
